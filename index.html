@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>UPSC Focus Tracker</title>
+    <!-- Error Handler to catch Blank Page issues -->
+    <script>
+      window.addEventListener('error', function(event) {
+        // Prevent creating multiple error banners
+        if (document.getElementById('global-error-banner')) return;
+        
+        const errorContainer = document.createElement('div');
+        errorContainer.id = 'global-error-banner';
+        errorContainer.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; padding: 20px; background: #ef4444; color: white; z-index: 10000; font-family: monospace; font-size: 14px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);';
+        
+        const message = event.error && event.error.message ? event.error.message : (event.message || 'Unknown Error');
+        errorContainer.innerHTML = '<strong>Application Error:</strong><br/>' + message + '<br/><br/><small>Check console for details.</small>';
+        
+        document.body.appendChild(errorContainer);
+        console.error('Global Error caught:', event.error);
+      });
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+              cyber: ['Orbitron', 'sans-serif'],
+            },
+            colors: {
+              upsc: {
+                50: '#f4f6f8',
+                100: '#e4e7eb',
+                800: '#2d3748',
+                900: '#1a202c',
+              },
+              neon: {
+                cyan: '#00f3ff',
+                pink: '#ff003c',
+                blue: '#0066ff',
+                yellow: '#fcee0a',
+              },
+              ocean: {
+                dark: '#0f172a',
+                deep: '#020617',
+                light: '#f0f9ff',
+                mist: '#e0f2fe',
+              }
+            },
+            animation: {
+              'fade-in-up': 'fadeInUp 0.3s ease-out forwards',
+              'slide-up': 'slideUp 0.5s ease-out forwards',
+              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'scan': 'scanline 8s linear infinite',
+              'glitch': 'glitch 1s linear infinite',
+              'ping-slow': 'ping 3s cubic-bezier(0, 0, 0.2, 1) infinite',
+              'ocean-flow': 'oceanFlow 15s ease infinite',
+              'deep-breathe': 'deepBreathe 8s ease-in-out infinite',
+              'break-pulse': 'breakPulse 4s ease-in-out infinite',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              slideUp: {
+                '0%': { transform: 'translateY(20vh)' },
+                '100%': { transform: 'translateY(0)' },
+              },
+              scanline: {
+                '0%': { transform: 'translateY(-100%)' },
+                '100%': { transform: 'translateY(100%)' },
+              },
+              glitch: {
+                '2%, 64%': { transform: 'translate(2px,0) skew(0deg)' },
+                '4%, 60%': { transform: 'translate(-2px,0) skew(0deg)' },
+                '62%': { transform: 'translate(0,0) skew(5deg)' },
+              },
+              oceanFlow: {
+                '0%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+                '100%': { backgroundPosition: '0% 50%' },
+              },
+              deepBreathe: {
+                '0%, 100%': { filter: 'brightness(1) hue-rotate(0deg)' },
+                '50%': { filter: 'brightness(1.05) hue-rotate(-10deg) saturate(1.2)' },
+              },
+              breakPulse: {
+                '0%, 100%': { opacity: '0.05' },
+                '50%': { opacity: '0.2' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Smooth Scrolling globally */
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      /* Lag-free: Use specific class for transitions instead of global wildcard */
+      .smooth-ui {
+        transition-property: color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter;
+        transition-duration: 400ms;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Specific override for transform to prevent jank */
+      .transform-gpu {
+        transform: translate3d(0,0,0);
+        will-change: transform;
+      }
+
+      /* Minimal custom scrollbar for cleaner look */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e0;
+        border-radius: 4px;
+        transition: background 0.3s;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #a0aec0;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #94a3b8;
+      }
+
+      /* Cyberpunk Scrollbar */
+      .cyber-scrollbar::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+      .cyber-scrollbar::-webkit-scrollbar-thumb {
+        background: #00f3ff;
+        border-radius: 0;
+        box-shadow: 0 0 5px rgba(0, 243, 255, 0.5);
+      }
+      .cyber-scrollbar::-webkit-scrollbar-track {
+        background: #050505;
+      }
+
+      /* Cyberpunk Utilities */
+      .bg-cyber-grid {
+        background-image: 
+          linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+        background-size: 30px 30px;
+      }
+      
+      .text-glow {
+        text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+      }
+      
+      .box-glow {
+        box-shadow: 0 0 15px rgba(0, 243, 255, 0.1);
+      }
+
+      .scanline-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.2) 51%);
+        background-size: 100% 4px;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.15;
+      }
+
+      /* Oceanic Backgrounds */
+      .bg-ocean-dark {
+        background: linear-gradient(270deg, #020617, #0f172a, #1e1b4b);
+        background-size: 200% 200%;
+      }
+      
+      .bg-ocean-light {
+        background: linear-gradient(270deg, #f8fafc, #f0f9ff, #e0f2fe);
+        background-size: 200% 200%;
+      }
+      
+      .bg-break-dark {
+        background: linear-gradient(180deg, #1a1033, #0f172a);
+        background-size: 100% 100%;
+      }
+      
+      .bg-break-light {
+        background: linear-gradient(180deg, #f0fdfa, #f0f9ff);
+        background-size: 100% 100%;
+      }
+
+      /* Break Mode Overlay */
+      .break-mode-overlay {
+         pointer-events: none;
+         position: fixed;
+         inset: 0;
+         z-index: 5;
+         mix-blend-mode: overlay;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.31.0",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.39.3",
+    "fuse.js": "https://esm.sh/fuse.js@7.0.0",
+    "jspdf": "https://esm.sh/jspdf@2.5.1"
+  }
+}
+</script>
+</head>
+  <body class="h-screen overflow-hidden antialiased selection:bg-emerald-200 selection:text-emerald-900">
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+  </body>
+</html>
